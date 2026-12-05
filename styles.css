@@ -181,11 +181,34 @@ h1 {
 }
 
 .app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 24px;
   padding-top: 17px;
   color: var(--muted-color);
   font-size: 0.9rem;
   border-top: 1px solid var(--border-color);
+}
+
+.clear-completed-button {
+  padding: 7px 10px;
+  color: var(--delete-color);
+  font-size: 0.85rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clear-completed-button:hover:not(:disabled) {
+  border-color: var(--delete-color);
+}
+
+.clear-completed-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .sr-only {
@@ -215,6 +238,10 @@ h1 {
 
   .add-button {
     padding: 0 16px;
+  }
+
+  .app-footer {
+    flex-wrap: wrap;
   }
 }
 

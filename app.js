@@ -5,6 +5,7 @@ const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");
 const emptyState = document.getElementById("empty-state");
 const remainingCount = document.getElementById("remaining-count");
+const clearCompletedButton = document.getElementById("clear-completed-button");
 
 // 從瀏覽器讀取已儲存的待辦事項。
 function loadTodos() {
@@ -68,6 +69,7 @@ function renderTodos() {
   });
 
   emptyState.hidden = todos.length > 0;
+  clearCompletedButton.disabled = !todos.some((todo) => todo.completed);
   remainingCount.textContent = `未完成:${todos.filter((todo) => !todo.completed).length} 項`;
 }
 
@@ -117,6 +119,23 @@ list.addEventListener("click", (event) => {
 
   const item = event.target.closest(".todo-item");
   todos = todos.filter((todo) => todo.id !== item.dataset.todoId);
+  saveTodos();
+  renderTodos();
+});
+
+// 確認後一次清除所有已完成的待辦事項。
+clearCompletedButton.addEventListener("click", () => {
+  const completedCount = todos.filter((todo) => todo.completed).length;
+  if (completedCount === 0) {
+    return;
+  }
+
+  const confirmed = window.confirm(`確定要清除 ${completedCount} 項已完成的待辦事項嗎？`);
+  if (!confirmed) {
+    return;
+  }
+
+  todos = todos.filter((todo) => !todo.completed);
   saveTodos();
   renderTodos();
 });
