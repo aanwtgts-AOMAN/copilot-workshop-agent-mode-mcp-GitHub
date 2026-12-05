@@ -5,6 +5,7 @@ const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");
 const emptyState = document.getElementById("empty-state");
 const remainingCount = document.getElementById("remaining-count");
+const filterButtons = document.querySelectorAll(".filter-button");
 
 // 從瀏覽器讀取已儲存的待辦事項。
 function loadTodos() {
@@ -32,6 +33,7 @@ function loadTodos() {
 }
 
 let todos = loadTodos();
+let currentFilter = "all";
 
 // 將目前的待辦事項儲存到瀏覽器。
 function saveTodos() {
@@ -42,7 +44,17 @@ function saveTodos() {
 function renderTodos() {
   list.replaceChildren();
 
-  todos.forEach((todo) => {
+  const visibleTodos = todos.filter((todo) => {
+    if (currentFilter === "active") {
+      return !todo.completed;
+    }
+    if (currentFilter === "completed") {
+      return todo.completed;
+    }
+    return true;
+  });
+
+  visibleTodos.forEach((todo) => {
     const item = document.createElement("li");
     item.className = todo.completed ? "todo-item is-completed" : "todo-item";
     item.dataset.todoId = todo.id;
@@ -67,8 +79,26 @@ function renderTodos() {
     list.append(item);
   });
 
-  emptyState.hidden = todos.length > 0;
+  emptyState.hidden = visibleTodos.length > 0;
+  if (todos.length === 0) {
+    emptyState.textContent = "還沒有任何待辦事項,新增一個吧!";
+  } else if (visibleTodos.length === 0) {
+    emptyState.textContent = "目前沒有符合此篩選條件的事項；項目未被刪除，切換至「全部」即可查看。";
+  }
   remainingCount.textContent = `未完成:${todos.filter((todo) => !todo.completed).length} 項`;
+}
+
+// 切換篩選條件並同步按鈕狀態。
+function setFilter(filter) {
+  currentFilter = filter;
+
+  filterButtons.forEach((button) => {
+    const isActive = button.dataset.filter === filter;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+
+  renderTodos();
 }
 
 // 新增非空白的待辦事項。
@@ -119,6 +149,10 @@ list.addEventListener("click", (event) => {
   todos = todos.filter((todo) => todo.id !== item.dataset.todoId);
   saveTodos();
   renderTodos();
+});
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => setFilter(button.dataset.filter));
 });
 
 renderTodos();
