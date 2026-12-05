@@ -30,8 +30,14 @@
       <button class="add-button" type="submit">新增</button>
     </form>
 
+    <nav class="filters" aria-label="篩選待辦事項">
+      <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="filter-button" type="button" data-filter="active" aria-pressed="false">未完成</button>
+      <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+    </nav>
+
     <ul class="todo-list" id="todo-list" aria-label="待辦事項"></ul>
-    <p class="empty-state" id="empty-state">還沒有任何待辦事項,新增一個吧!</p>
+    <p class="empty-state" id="empty-state" aria-live="polite">還沒有任何待辦事項,新增一個吧!</p>
 
     <footer class="app-footer">
       <span id="remaining-count" aria-live="polite">未完成:0 項</span>
