@@ -7,6 +7,7 @@
   --border-color: #e5eaf0;
   --accent-color: #5578e8;
   --accent-hover: #4265d2;
+  --accent-contrast: #ffffff;
   --delete-color: #bf5963;
   --completed-color: #9aa4b2;
   --shadow-color: rgb(36 53 82 / 9%);
@@ -97,7 +98,7 @@ h1 {
 .add-button {
   flex: 0 0 auto;
   padding: 0 20px;
-  color: #ffffff;
+  color: var(--accent-contrast);
   font-weight: 700;
   background: var(--accent-color);
   border: 0;
@@ -112,6 +113,34 @@ h1 {
 
 .add-button:active {
   transform: scale(0.97);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.filter-button {
+  flex: 1;
+  padding: 8px 10px;
+  color: var(--muted-color);
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  color: var(--text-color);
+  border-color: var(--accent-color);
+}
+
+.filter-button.is-active {
+  color: var(--accent-contrast);
+  font-weight: 700;
+  background: var(--accent-color);
+  border-color: var(--accent-color);
 }
 
 .todo-list {
